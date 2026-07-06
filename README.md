@@ -8,7 +8,9 @@ Aplicacion web y CLI para comprimir archivos PDF con Ghostscript. El mismo repos
 - Tres niveles de compresion.
 - Progreso visual y descarga del resultado.
 - Validacion de tipo, firma y tamano del archivo.
-- Eliminacion automatica de trabajos temporales.
+- El original se elimina inmediatamente despues de procesarlo.
+- Descarga unica y eliminacion del resultado al terminar la respuesta.
+- Limpieza periodica de trabajos abandonados.
 - API documentada en `/docs`.
 - CLI `superpdf` para automatizaciones.
 - Imagen Docker con Ghostscript y qpdf incluidos.
@@ -28,7 +30,8 @@ No necesitas configurar un comando de inicio ni instalar Ghostscript manualmente
 | Variable | Default | Descripcion |
 | --- | ---: | --- |
 | `MAX_UPLOAD_MB` | `100` | Tamano maximo por PDF |
-| `JOB_TTL_MINUTES` | `60` | Tiempo antes de eliminar un trabajo |
+| `JOB_TTL_MINUTES` | `5` | Tiempo maximo para descargar un resultado |
+| `PROCESSING_TTL_MINUTES` | `30` | Limite de seguridad para trabajos bloqueados |
 | `MAX_WORKERS` | `2` | Compresiones simultaneas |
 | `SUPERPDF_WORK_DIR` | temporal del sistema | Directorio base de trabajo |
 
@@ -123,7 +126,7 @@ Browser -> FastAPI -> ThreadPool -> Ghostscript/qpdf
                  \-> archivos temporales con expiracion
 ```
 
-La version actual usa memoria y disco efimero, apropiados para un despliegue Railway de una sola replica. Para escalar horizontalmente se recomienda mover los trabajos a Redis y los archivos a almacenamiento compatible con S3.
+La version actual usa memoria para el estado y el sistema temporal efimero del contenedor para procesar archivos. No utiliza base de datos, S3 ni historial. El original se borra al terminar la compresion y el resultado se borra al completar su primera descarga. Para escalar horizontalmente habria que conservar estas mismas garantias de eliminacion en la infraestructura compartida elegida.
 
 ## Licencia
 
