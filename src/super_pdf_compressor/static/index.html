@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c111d" />
+    <title>Super PDF Compressor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Super PDF Compressor">
+        <span class="brand-mark" aria-hidden="true">PDF</span>
+        <span>Super PDF Compressor</span>
+      </a>
+      <span class="privacy"><span class="status-dot"></span> Procesamiento temporal</span>
+    </header>
+
+    <main>
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="workspace-heading">
+          <p class="eyebrow">COMPRESOR DE PDF</p>
+          <h1 id="page-title">Reduce el peso.<br />Conserva lo importante.</h1>
+        </div>
+
+        <form id="compress-form" class="compressor" novalidate>
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-describedby="file-hint">
+            <input id="file-input" name="file" type="file" accept="application/pdf,.pdf" hidden />
+            <div class="document-art" aria-hidden="true">
+              <span>PDF</span>
+              <i></i><i></i><i></i>
+            </div>
+            <div class="drop-copy">
+              <strong id="file-label">Selecciona un archivo PDF</strong>
+              <span id="file-hint">o arrastralo aqui · maximo 100 MB</span>
+            </div>
+            <button id="browse-button" class="secondary-button" type="button">Explorar</button>
+          </div>
+
+          <fieldset class="settings">
+            <legend>Nivel de compresion</legend>
+            <div class="segments">
+              <label>
+                <input type="radio" name="profile" value="screen" />
+                <span><strong>Maxima</strong><small>Menor peso</small></span>
+              </label>
+              <label>
+                <input type="radio" name="profile" value="ebook" checked />
+                <span><strong>Equilibrada</strong><small>Recomendada</small></span>
+              </label>
+              <label>
+                <input type="radio" name="profile" value="printer" />
+                <span><strong>Alta calidad</strong><small>Para imprimir</small></span>
+              </label>
+            </div>
+            <label class="check-row">
+              <input id="grayscale" name="grayscale" type="checkbox" />
+              <span class="check-box" aria-hidden="true"></span>
+              Convertir a escala de grises
+            </label>
+          </fieldset>
+
+          <button id="submit-button" class="primary-button" type="submit" disabled>
+            <span>Comprimir PDF</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p id="form-error" class="error-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="progress-view" class="process-view" aria-live="polite" hidden>
+        <div class="process-head">
+          <div>
+            <p class="eyebrow">PROCESANDO</p>
+            <h2 id="progress-filename">documento.pdf</h2>
+          </div>
+          <strong id="progress-number">0%</strong>
+        </div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <div class="process-meta">
+          <span id="progress-phase">Subiendo archivo</span>
+          <span id="progress-size"></span>
+        </div>
+      </section>
+
+      <section id="result-view" class="result-view" aria-live="polite" hidden>
+        <div class="result-copy">
+          <p class="eyebrow success-label">COMPRESION COMPLETA</p>
+          <h2>Tu PDF esta listo.</h2>
+          <p id="result-summary"></p>
+        </div>
+        <div class="result-actions">
+          <a id="download-button" class="primary-button" href="#">Descargar PDF <span>↓</span></a>
+          <button id="restart-button" class="secondary-button" type="button">Comprimir otro</button>
+        </div>
+        <div class="size-comparison">
+          <div><span>Original</span><strong id="original-size">0 MB</strong></div>
+          <span class="comparison-arrow">→</span>
+          <div><span>Comprimido</span><strong id="compressed-size">0 MB</strong></div>
+          <div class="saving"><strong id="saving-percent">0%</strong><span>menos</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Los archivos se eliminan automaticamente.</span>
+      <a href="/docs">API</a>
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
